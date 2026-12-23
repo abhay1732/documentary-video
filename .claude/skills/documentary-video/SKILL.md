@@ -1,6 +1,6 @@
 ---
 name: documentary-video
-description: Make a narrated documentary or explainer video in this project, from a topic or a finished script to a checked MP4, with sourced research, Kokoro voiceover, word-synced HyperFrames animation and a verified render. Use it whenever the user asks for a documentary, a narrated video, a history, science or biography video, or "a video about X", and when they want to continue, re-voice, re-time, re-render or check one already here, even if they don't say "documentary".
+description: Make a narrated documentary or explainer video, from a topic or a finished script to a checked MP4, with sourced research, Kokoro voiceover, word-synced HyperFrames animation and a verified render. Use it whenever the user asks for a documentary, a narrated video, a history, science or biography video, or "a video about X", and when they want to continue, re-voice, re-time, re-render or check one already here, even if they don't say "documentary".
 ---
 
 # Documentary video
@@ -15,7 +15,11 @@ Topic or script in, checked MP4 out. Pick a short slug (`moon-landing`) and use 
 | Visuals | `visuals/<slug>/` (HyperFrames project) |
 | Output | `renders/<slug>.mp4` |
 
-Run commands from the project root. If `.venv` or `node_modules` is missing (cloud machines are wiped), follow Setup in `README.md`. Keep the pinned versions: newer PyTorch and PyAV broke Kokoro and faster-whisper.
+Run commands from the project root. Below, `$SKILL` means this skill's own folder; set it to the real path first.
+
+If `.venv` or `node_modules` is missing (a new project, or a wiped cloud machine), run `bash "$SKILL/scripts/setup.sh"`. Tell the user first: it downloads about 2 GB into the project. If it lists missing system tools, ask before installing them, from official sources. Keep its pinned versions: newer PyTorch and PyAV broke Kokoro and faster-whisper. Setup has been tested on Ubuntu only.
+
+The voice and speech models come from huggingface.co on first use. In a cloud session, that host and download.pytorch.org may need allowing in the network settings.
 
 Resuming? See which files exist and start at the first missing stage.
 
@@ -38,27 +42,27 @@ Plan about 140 words per minute as a first guess, then trust the measured length
 ## 3. Voice and timing
 
 ```bash
-.venv/bin/python .claude/skills/documentary-video/scripts/narrate.py <slug> [--voice af_heart] [--gap 0.4]
+.venv/bin/python "$SKILL"/scripts/narrate.py <slug> [--voice af_heart] [--gap 0.4]
 ```
 
 It voices each scene, skips scenes whose text and voice are unchanged, checks the speech with Whisper, and writes `timeline.json`: every scene's `start` and `duration`, and every word's `start` within its scene.
 
 - **Use the word times in `timeline.json` for all sync.** They come from Kokoro and match the audio. Whisper started one opening sentence 0.28 s early, so here it only checks.
 - Read every `CHECK` line. A number written differently ("1969" and "nineteen sixty-nine") is harmless; a wrong word means a mispronounced name. Fix it by respelling the word in the scene file and rerunning.
-- If the user supplies a recorded voice, there are no Kokoro times: use `scripts/words.py` and compare the first word of each sentence with the audio.
+- If the user supplies a recorded voice, there are no Kokoro times: use `words.py <in.wav> <out.json>` from this skill's scripts and compare the first word of each sentence with the audio.
 
 You can't hear the result. Ask the user to listen to one scene before you build a long video.
 
 ## 4. Visuals
 
-Load the `hyperframes` skill for the composition rules, and `references/types/explainer.md` in it for ideas. What is specific to this project:
+Load the `hyperframes` skill for the composition rules, and `references/types/explainer.md` in it for ideas. If it isn't available, ask to install it with `npx skills add heygen-com/hyperframes`. What is specific to this workflow:
 
 - Create the project with `cd visuals && npx hyperframes init <slug> --skip-skills --non-interactive`.
-- Copy `node_modules/gsap/dist/gsap.min.js` and the scene WAVs into `visuals/<slug>/assets/`, and load GSAP from there. The default CDN link is blocked on this cloud setup.
+- Copy `node_modules/gsap/dist/gsap.min.js` and the scene WAVs into `visuals/<slug>/assets/`, and load GSAP from there. The default CDN link is blocked in some cloud sessions.
 - Make one sub-composition per scene. In `index.html`, mount each at its `start` with its `duration`, and add one `<audio>` with an `id` per scene at the same `start`. Set the root's `data-duration` to the timeline's `total`.
 - Inside a scene, time 0 is the scene's start, so word times apply unchanged. Start each reveal on the word that names it.
 - Show the thing being described (a map, document, photo, diagram). Repeating the narration as on-screen text is weak.
-- Usage tracking was turned off for this project. Don't send HyperFrames usage notes or read plan-usage data unless the user agrees.
+- HyperFrames collects usage data by default; tell the user, and run `npx hyperframes telemetry disable` if they want it off. Don't send HyperFrames usage notes or read plan-usage data unless the user agrees.
 
 Then check it, and look at the frames yourself:
 
@@ -84,11 +88,11 @@ For a long video, first time one typical scene with `--start` and `--end`, then 
 ## 6. Verify
 
 ```bash
-.venv/bin/python .claude/skills/documentary-video/scripts/verify.py <slug>
+.venv/bin/python "$SKILL"/scripts/verify.py <slug>
 ```
 
 It checks size, length, full decode, sound level, silent gaps and blank stretches, compares the MP4's speech with the script, and writes one frame per scene to `renders/<slug>-sheet.png`. Open that sheet and look at it: a script can't tell that a map is wrong or text is cut off.
 
 Say the video works only if the MP4 exists, this passes and you have looked at the frames. Report what passed, what failed, the render time and what you couldn't judge, such as how the voice sounds.
 
-Git ignores renders, and cloud machines are temporary. Send the user the MP4 and remind them to keep a copy. Commit or push only when they ask; if the repository is public, say so first.
+Keep renders out of git, because they get large. Cloud machines are temporary. Send the user the MP4 and remind them to keep a copy. Commit or push only when they ask; if the repository is public, say so first.
