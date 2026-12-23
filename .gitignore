@@ -1,0 +1,14 @@
+.venv/
+node_modules/
+__pycache__/
+.hyperframes/
+# Renders are large (GitHub rejects files over 100 MB); keep only the chain test
+renders/*
+!renders/test.mp4
+!renders/.gitkeep
+# Private machine/session files
+.env
+.claude/settings.local.json
+.cache/
+.config/
+.npm/

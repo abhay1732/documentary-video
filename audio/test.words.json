@@ -1,0 +1,122 @@
+[
+ {
+  "word": "Every",
+  "start": 0.0,
+  "end": 0.44
+ },
+ {
+  "word": "documentary",
+  "start": 0.44,
+  "end": 1.04
+ },
+ {
+  "word": "begins",
+  "start": 1.04,
+  "end": 1.52
+ },
+ {
+  "word": "with",
+  "start": 1.52,
+  "end": 1.84
+ },
+ {
+  "word": "a",
+  "start": 1.84,
+  "end": 1.92
+ },
+ {
+  "word": "single",
+  "start": 1.92,
+  "end": 2.14
+ },
+ {
+  "word": "question.",
+  "start": 2.14,
+  "end": 2.6
+ },
+ {
+  "word": "First",
+  "start": 3.56,
+  "end": 3.56
+ },
+ {
+  "word": "comes",
+  "start": 3.56,
+  "end": 3.86
+ },
+ {
+  "word": "the",
+  "start": 3.86,
+  "end": 4.12
+ },
+ {
+  "word": "research,",
+  "start": 4.12,
+  "end": 4.36
+ },
+ {
+  "word": "then",
+  "start": 5.1,
+  "end": 5.18
+ },
+ {
+  "word": "the",
+  "start": 5.18,
+  "end": 5.32
+ },
+ {
+  "word": "script,",
+  "start": 5.32,
+  "end": 5.6
+ },
+ {
+  "word": "the",
+  "start": 6.0,
+  "end": 6.06
+ },
+ {
+  "word": "voice,",
+  "start": 6.06,
+  "end": 6.28
+ },
+ {
+  "word": "and",
+  "start": 6.64,
+  "end": 6.66
+ },
+ {
+  "word": "the",
+  "start": 6.66,
+  "end": 6.78
+ },
+ {
+  "word": "visuals.",
+  "start": 6.78,
+  "end": 7.06
+ },
+ {
+  "word": "Together",
+  "start": 8.0,
+  "end": 8.0
+ },
+ {
+  "word": "they",
+  "start": 8.0,
+  "end": 8.42
+ },
+ {
+  "word": "become",
+  "start": 8.42,
+  "end": 8.66
+ },
+ {
+  "word": "a",
+  "start": 8.66,
+  "end": 8.86
+ },
+ {
+  "word": "story.",
+  "start": 8.86,
+  "end": 9.12
+ }
+]
