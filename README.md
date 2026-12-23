@@ -13,7 +13,11 @@ python3.12 -m venv .venv
 npm ci
 ```
 
-## Voice to video
+## Make a documentary
+
+In Claude Code, ask for a documentary on a topic, or type `/documentary-video`. The skill is in `.claude/skills/documentary-video`.
+
+## The 10-second test, by hand
 
 ```bash
 .venv/bin/python scripts/voice.py scripts/test.txt audio/test.wav
